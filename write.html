@@ -53,14 +53,30 @@
             <button class="icon-btn" type="button" data-md="b" title="Bold"><b>B</b></button>
             <button class="icon-btn" type="button" data-md="i" title="Italic"><i>I</i></button>
             <button class="icon-btn" type="button" data-md="link" title="Link">link</button>
-            <button class="icon-btn" type="button" data-md="img" title="Image">img</button>
             <button class="icon-btn" type="button" data-md="ul" title="List">• list</button>
             <button class="icon-btn" type="button" data-md="ol" title="Numbered list">1. list</button>
             <button class="icon-btn" type="button" data-md="quote" title="Quote">“ ”</button>
             <button class="icon-btn" type="button" data-md="code" title="Code">&lt;/&gt;</button>
           </div>
+          <div class="media-bar">
+            <button class="btn btn-ghost btn-sm" type="button" data-pick="image"><span data-icon="image"></span><span data-i18n="write.addImage">Add image</span></button>
+            <button class="btn btn-ghost btn-sm" type="button" data-pick="video"><span data-icon="video"></span><span data-i18n="write.addVideo">Add video file</span></button>
+            <button class="btn btn-ghost btn-sm" type="button" data-pick="youtube"><span data-icon="play"></span><span data-i18n="write.addYoutube">YouTube link</span></button>
+            <input type="file" id="w-image-file" accept="image/*" multiple hidden>
+            <input type="file" id="w-video-file" accept="video/mp4,video/webm,video/quicktime,video/*" multiple hidden>
+          </div>
+          <div class="yt-row" id="w-yt" hidden>
+            <input class="input" id="w-yt-url" dir="ltr" placeholder="https://www.youtube.com/watch?v=…" autocomplete="off">
+            <button class="btn btn-primary btn-sm" type="button" id="w-yt-add" data-i18n="write.insert">Insert</button>
+          </div>
           <textarea id="w-body" dir="auto"></textarea>
           <span class="hint" data-i18n="write.help"></span>
+        </div>
+        <div class="media-panel" id="w-media" hidden>
+          <strong data-i18n="write.mediaTitle">Files to upload</strong>
+          <p class="hint" data-i18n="write.mediaHelp"></p>
+          <ul id="w-media-list"></ul>
+          <button class="btn btn-ghost btn-sm" type="button" id="w-upload"><span data-icon="github"></span><span data-i18n="write.upload">Upload files to GitHub</span></button>
         </div>
         <div class="field"><label for="w-slug" data-i18n="write.fSlug">Link name</label><input class="input" id="w-slug" dir="ltr" autocomplete="off"><span class="filename" id="w-filename"></span></div>
         <div class="btn-row">

@@ -42,14 +42,34 @@
   /* ---------- Small, safe Markdown renderer ---------- */
   function safeUrl(u) {
     u = String(u).trim();
-    if (/^(https?:|mailto:)/i.test(u) || /^[\w./#?=&%-]+$/.test(u)) return u.replace(/"/g, "%22");
+    if (/^(https?:|mailto:)/i.test(u) || /^[\w./#?=&%~+-]+$/.test(u)) return u.replace(/"/g, "%22");
     return "#";
+  }
+  /* In the editor preview, files not uploaded yet are shown from the computer. */
+  var mediaResolver = null;
+  function mediaSrc(u) { var s = safeUrl(u); return (mediaResolver && mediaResolver(s)) || s; }
+  var VIDEO_EXT = /\.(mp4|webm|mov|m4v|ogv)(\?.*)?$/i;
+  var YT = /^(?:https?:\/\/)?(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([\w-]{11})/i;
+  var VIMEO = /^(?:https?:\/\/)?(?:www\.)?vimeo\.com\/(\d+)/i;
+  function embedHTML(url) {
+    var m = url.match(YT);
+    if (m) return '<figure class="media video-embed"><iframe src="https://www.youtube-nocookie.com/embed/' + m[1] + '" title="YouTube video" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></figure>';
+    m = url.match(VIMEO);
+    if (m) return '<figure class="media video-embed"><iframe src="https://player.vimeo.com/video/' + m[1] + '" title="Vimeo video" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen></iframe></figure>';
+    return "";
+  }
+  function mediaBlock(alt, u) {
+    var src = mediaSrc(u), cap = alt ? "<figcaption>" + esc(alt) + "</figcaption>" : "";
+    var emb = embedHTML(u.trim());
+    if (emb) return emb.replace("</figure>", cap + "</figure>");
+    if (VIDEO_EXT.test(u)) return '<figure class="media"><video controls preload="metadata" playsinline src="' + src + '"></video>' + cap + "</figure>";
+    return '<figure class="media"><img src="' + src + '" alt="' + esc(alt) + '" loading="lazy">' + cap + "</figure>";
   }
   function inline(s) {
     var codes = [];
     s = s.replace(/`([^`]+)`/g, function (_, c) { codes.push(c); return "\u0000" + (codes.length - 1) + "\u0000"; });
     s = esc(s);
-    s = s.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, function (_, alt, u) { return '<img src="' + safeUrl(u) + '" alt="' + alt + '" loading="lazy">'; });
+    s = s.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, function (_, alt, u) { return '<img src="' + mediaSrc(u) + '" alt="' + alt + '" loading="lazy">'; });
     s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, function (_, txt, u) {
       var url = safeUrl(u), ext = /^https?:/i.test(url);
       return '<a href="' + url + '"' + (ext ? ' target="_blank" rel="noopener"' : "") + ">" + txt + "</a>";
@@ -72,6 +92,9 @@
       var h = line.match(/^(#{1,4})\s+(.*)$/);
       if (h) { var n = Math.min(h[1].length + 1, 4); out.push("<h" + n + ">" + inline(h[2]) + "</h" + n + ">"); i++; continue; }
       if (/^(-{3,}|\*{3,})\s*$/.test(line)) { out.push("<hr>"); i++; continue; }
+      var mm = line.trim().match(/^!\[([^\]]*)\]\(([^)\s]+)\)$/);
+      if (mm) { out.push(mediaBlock(mm[1], mm[2])); i++; continue; }
+      if (YT.test(line.trim()) || VIMEO.test(line.trim())) { var em = embedHTML(line.trim()); if (em) { out.push(em); i++; continue; } }
       if (/^>\s?/.test(line)) {
         var q = [];
         while (i < lines.length && /^>\s?/.test(lines[i])) q.push(lines[i++].replace(/^>\s?/, ""));
@@ -84,7 +107,8 @@
         out.push((ordered ? "<ol>" : "<ul>") + items.join("") + (ordered ? "</ol>" : "</ul>")); continue;
       }
       var p = [];
-      while (i < lines.length && !/^\s*$/.test(lines[i]) && !/^(#{1,4}\s|```|>|\s*[-*+]\s|\s*\d+[.)]\s)/.test(lines[i])) p.push(lines[i++]);
+      while (i < lines.length && !/^\s*$/.test(lines[i]) && !/^(#{1,4}\s|```|>|\s*[-*+]\s|\s*\d+[.)]\s)/.test(lines[i]) &&
+        !(p.length && (/^!\[[^\]]*\]\([^)\s]+\)$/.test(lines[i].trim()) || YT.test(lines[i].trim()) || VIMEO.test(lines[i].trim())))) p.push(lines[i++]);
       out.push('<p dir="auto">' + inline(p.join("\n")).replace(/\n/g, "<br>") + "</p>");
     }
     return out.join("\n");
@@ -212,9 +236,12 @@
     slug.addEventListener("input", function () { slugTouched = true; update(); });
 
     var DRAFT = "fe-draft";
+    var MEDIA_DIR = "posts/media/";
+    var MAX_UPLOAD = 25 * 1024 * 1024; /* GitHub's limit for files added in the browser */
+    var media = [];
     try {
       var d = JSON.parse(localStorage.getItem(DRAFT) || "null");
-      if (d) { title.value = d.title || ""; summary.value = d.summary || ""; body.value = d.body || ""; plang.value = d.lang || "en"; if (d.slug) { slug.value = d.slug; slugTouched = true; } }
+      if (d) { title.value = d.title || ""; summary.value = d.summary || ""; body.value = d.body || ""; plang.value = d.lang || "en"; if (d.slug) { slug.value = d.slug; slugTouched = true; } media = (d.media || []).map(function (m) { return { name: m.name, size: m.size, kind: m.kind, url: "" }; }); }
     } catch (e) {}
 
     function fileText() {
@@ -235,8 +262,63 @@
         (summary.value ? '<p class="muted">' + esc(summary.value) + "</p>" : "") +
         '<div class="prose">' + markdown(body.value) + "</div>";
       $("w-filename").textContent = "posts/" + fileName();
-      try { localStorage.setItem(DRAFT, JSON.stringify({ title: title.value, summary: summary.value, body: body.value, lang: plang.value, slug: slugTouched ? slug.value : "" })); } catch (e) {}
+      renderMedia();
+      try { localStorage.setItem(DRAFT, JSON.stringify({ title: title.value, summary: summary.value, body: body.value, lang: plang.value, slug: slugTouched ? slug.value : "",
+        media: media.map(function (m) { return { name: m.name, size: m.size, kind: m.kind }; }) })); } catch (e) {}
     }
+
+    /* ---------- Images and videos ---------- */
+    function mediaPath(name) { return MEDIA_DIR + encodeURIComponent(name).replace(/%2F/gi, "/"); }
+    mediaResolver = function (src) {
+      for (var i = 0; i < media.length; i++) if (media[i].url && src === mediaPath(media[i].name)) return media[i].url;
+      return null;
+    };
+    function fmtSize(b) { return b > 1048576 ? (b / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round(b / 1024)) + " KB"; }
+    function renderMedia() {
+      var box = $("w-media"), list = $("w-media-list");
+      var used = media.filter(function (m) { return body.value.indexOf(mediaPath(m.name)) !== -1; });
+      box.hidden = used.length === 0;
+      list.innerHTML = used.map(function (m) {
+        var big = m.size > MAX_UPLOAD;
+        return '<li class="' + (big ? "too-big" : "") + '"><span class="mono" dir="ltr">' + esc(m.name) + "</span><span>" + fmtSize(m.size) +
+          (big ? " · " + esc(t("write.tooBig")) : "") + "</span></li>";
+      }).join("");
+    }
+    function insertAtCursor(txt) {
+      var st = body.selectionStart, en = body.selectionEnd;
+      var before = body.value.slice(0, st);
+      var pre = before && !/\n\n$/.test(before) ? (/\n$/.test(before) ? "\n" : "\n\n") : "";
+      body.setRangeText(pre + txt + "\n\n", st, en, "end");
+      body.focus(); update();
+    }
+    function addFiles(files, kind) {
+      var lines = [];
+      Array.prototype.forEach.call(files, function (f) {
+        var name = f.name.replace(/[\\/]/g, "-");
+        var existing = media.filter(function (m) { return m.name === name; })[0];
+        var item = existing || { name: name };
+        item.size = f.size; item.kind = kind; item.url = URL.createObjectURL(f);
+        if (!existing) media.push(item);
+        if (f.size > MAX_UPLOAD) toast(t("write.tooBig") + ": " + name);
+        var alt = name.replace(/\.[^.]+$/, "").replace(/[-_]+/g, " ");
+        lines.push("![" + alt + "](" + mediaPath(name) + ")");
+      });
+      if (lines.length) insertAtCursor(lines.join("\n\n"));
+    }
+    $("w-image-file").addEventListener("change", function (e) { addFiles(e.target.files, "image"); e.target.value = ""; });
+    $("w-video-file").addEventListener("change", function (e) { addFiles(e.target.files, "video"); e.target.value = ""; });
+    document.querySelector('[data-pick="image"]').addEventListener("click", function () { $("w-image-file").click(); });
+    document.querySelector('[data-pick="video"]').addEventListener("click", function () { $("w-video-file").click(); });
+    document.querySelector('[data-pick="youtube"]').addEventListener("click", function () { $("w-yt").hidden = false; $("w-yt-url").focus(); });
+    $("w-yt-add").addEventListener("click", function () {
+      var u = $("w-yt-url").value.trim();
+      if (!YT.test(u) && !VIMEO.test(u)) { toast(t("write.badLink")); return; }
+      insertAtCursor(u); $("w-yt-url").value = ""; $("w-yt").hidden = true;
+    });
+    $("w-yt-url").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); $("w-yt-add").click(); } });
+    $("w-upload").addEventListener("click", function () {
+      window.open("https://github.com/" + OWNER + "/" + REPO + "/upload/" + BRANCH + "/" + MEDIA_DIR.replace(/\/$/, ""), "_blank", "noopener");
+    });
     [title, date, plang, summary, body].forEach(function (el) { el.addEventListener("input", update); });
     update();
 
@@ -246,7 +328,7 @@
         var kind = b.getAttribute("data-md"), s = body.selectionStart, e = body.selectionEnd, sel = body.value.slice(s, e);
         var map = {
           h: ["## ", "", "Heading"], b: ["**", "**", "bold"], i: ["*", "*", "italic"],
-          link: ["[", "](https://)", "link text"], img: ["![", "](https://)", "image description"],
+          link: ["[", "](https://)", "link text"],
           ul: ["- ", "", "item"], ol: ["1. ", "", "item"], quote: ["> ", "", "quote"], code: ["`", "`", "code"]
         }[kind];
         var txt = map[0] + (sel || map[2]) + map[1];
@@ -280,7 +362,7 @@
       setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
     });
     $("w-clear").addEventListener("click", function () {
-      title.value = summary.value = body.value = ""; slug.value = ""; slugTouched = false;
+      title.value = summary.value = body.value = ""; slug.value = ""; slugTouched = false; media = [];
       try { localStorage.removeItem(DRAFT); } catch (e) {}
       update();
     });
