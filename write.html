@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Write a post · Falcon Eye</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Posts by Ali Saqer on MEAL, information management, data and technology.">
+<meta name="theme-color" content="#0b0f14">
+<meta property="og:title" content="Falcon Eye · Ali Saqer">
+<meta property="og:description" content="MEAL & Information Management · IT & Development. From data to impact.">
+<meta property="og:image" content="https://alisaqer.github.io/assets/img/avatar.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script>
+  (function () {
+    try {
+      var l = localStorage.getItem("fe-lang"), th = localStorage.getItem("fe-theme");
+      if (th) document.documentElement.setAttribute("data-theme", th);
+      if (l === "ar") { document.documentElement.lang = "ar"; document.documentElement.dir = "rtl"; }
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body data-page="write" data-title="write.title">
+<header id="site-header"></header>
+<main id="main">
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow" data-i18n="write.eyebrow">new post</span>
+      <h1 data-i18n="write.title">Write a post</h1>
+      <p data-i18n="write.lead"></p>
+    </div>
+  </section>
+  <section style="padding-top:1rem">
+    <div class="container editor">
+      <div class="card">
+        <div class="field"><label for="w-title" data-i18n="write.fTitle">Title</label><input class="input" id="w-title" dir="auto" autocomplete="off"></div>
+        <div class="field-row">
+          <div class="field"><label for="w-date" data-i18n="write.fDate">Date</label><input class="input" type="date" id="w-date"></div>
+          <div class="field"><label for="w-lang" data-i18n="write.fLang">Post language</label>
+            <select id="w-lang"><option value="en">English</option><option value="ar">العربية</option></select></div>
+        </div>
+        <div class="field"><label for="w-summary" data-i18n="write.fSummary">Short summary</label><input class="input" id="w-summary" dir="auto" autocomplete="off"></div>
+        <div class="field">
+          <label for="w-body" data-i18n="write.fBody">Post text</label>
+          <div class="toolbar" dir="ltr">
+            <button class="icon-btn" type="button" data-md="h" title="Heading">H</button>
+            <button class="icon-btn" type="button" data-md="b" title="Bold"><b>B</b></button>
+            <button class="icon-btn" type="button" data-md="i" title="Italic"><i>I</i></button>
+            <button class="icon-btn" type="button" data-md="link" title="Link">link</button>
+            <button class="icon-btn" type="button" data-md="img" title="Image">img</button>
+            <button class="icon-btn" type="button" data-md="ul" title="List">• list</button>
+            <button class="icon-btn" type="button" data-md="ol" title="Numbered list">1. list</button>
+            <button class="icon-btn" type="button" data-md="quote" title="Quote">“ ”</button>
+            <button class="icon-btn" type="button" data-md="code" title="Code">&lt;/&gt;</button>
+          </div>
+          <textarea id="w-body" dir="auto"></textarea>
+          <span class="hint" data-i18n="write.help"></span>
+        </div>
+        <div class="field"><label for="w-slug" data-i18n="write.fSlug">Link name</label><input class="input" id="w-slug" dir="ltr" autocomplete="off"><span class="filename" id="w-filename"></span></div>
+        <div class="btn-row">
+          <button class="btn btn-primary" type="button" id="w-publish"><span data-icon="github"></span><span data-i18n="write.publish">Publish on GitHub</span></button>
+          <button class="btn btn-ghost" type="button" id="w-copy" data-i18n="write.copy">Copy text</button>
+          <button class="btn btn-ghost" type="button" id="w-download" data-i18n="write.download">Download file</button>
+          <button class="btn btn-ghost" type="button" id="w-clear" data-i18n="write.clear">Clear</button>
+        </div>
+        <p class="hint" style="margin-top:1rem" data-i18n="write.saved"></p>
+      </div>
+      <div class="card preview-pane">
+        <span class="eyebrow" data-i18n="write.preview">Preview</span>
+        <div id="w-preview"></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer id="site-footer"></footer>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/posts.js"></script>
+</body>
+</html>

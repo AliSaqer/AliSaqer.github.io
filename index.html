@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Falcon Eye · Ali Saqer</title>
+<meta name="description" content="Ali Saqer: MEAL and Information Management Officer and IT professional in Gaza, Palestine.">
+<meta name="theme-color" content="#0b0f14">
+<meta property="og:title" content="Falcon Eye · Ali Saqer">
+<meta property="og:description" content="MEAL & Information Management · IT & Development. From data to impact.">
+<meta property="og:image" content="https://alisaqer.github.io/assets/img/avatar.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script>
+  (function () {
+    try {
+      var l = localStorage.getItem("fe-lang"), th = localStorage.getItem("fe-theme");
+      if (th) document.documentElement.setAttribute("data-theme", th);
+      if (l === "ar") { document.documentElement.lang = "ar"; document.documentElement.dir = "rtl"; }
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body data-page="home">
+<header id="site-header"></header>
+<main id="main">
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="typed" id="typed" dir="auto">&gt; From data to impact</div>
+        <h1><span data-i18n="home.hi">Hi, I'm Ali Saqer</span></h1>
+        <p class="accent mono" style="font-size:1.05rem" data-i18n="home.role">MEAL &amp; Information Management · IT &amp; Development</p>
+        <p class="lead" data-i18n="home.lead">I turn field data into clear dashboards and reports for humanitarian projects, and I build and run the IT systems behind them. Based in Gaza, Palestine.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" data-href="cvpdf" download><span data-icon="download"></span><span data-i18n="ui.downloadCv">Download CV</span></a>
+          <a class="btn btn-ghost" href="contact.html"><span data-icon="mail"></span><span data-i18n="ui.contactMe">Contact me</span></a>
+        </div>
+      </div>
+      <div class="avatar-wrap">
+        <img src="assets/img/avatar.jpg" alt="Ali Saqer" width="480" height="480">
+        <div class="status-pill"><span class="dot"></span><span data-i18n="home.status">Open to opportunities</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="container stats" id="stats"></div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow" data-i18n="home.tracksEyebrow">two tracks</span>
+        <h2 data-i18n="home.tracksTitle">What I do</h2>
+      </div>
+      <div class="grid-2">
+        <a class="card track-card reveal" href="management.html">
+          <span class="icon" data-icon="chart"></span>
+          <h3 data-i18n="home.mgmtTitle">Management &amp; MEAL</h3>
+          <p data-i18n="home.mgmtText"></p>
+          <span class="go"><span data-i18n="home.explore">Explore</span> <span class="flip">→</span></span>
+        </a>
+        <a class="card track-card reveal" href="it.html">
+          <span class="icon" data-icon="code"></span>
+          <h3 data-i18n="home.itTitle">IT &amp; Development</h3>
+          <p data-i18n="home.itText"></p>
+          <span class="go"><span data-i18n="home.explore">Explore</span> <span class="flip">→</span></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container about-grid">
+      <img class="reveal" src="assets/img/ali-full.jpg" alt="Ali Saqer" loading="lazy" width="720" height="1080">
+      <div class="reveal">
+        <span class="eyebrow" data-i18n="home.aboutEyebrow">about me</span>
+        <h2 data-i18n="home.aboutTitle">A bridge between data and technology</h2>
+        <p class="muted" data-i18n="home.about1"></p>
+        <p class="muted" data-i18n="home.about2"></p>
+        <p class="muted" data-i18n="home.about3"></p>
+        <div class="btn-row" style="margin-top:1.5rem">
+          <a class="btn btn-ghost" href="cv.html"><span data-i18n="nav.cv">CV</span> <span class="flip">→</span></a>
+          <a class="btn btn-ghost" data-href="github" target="_blank" rel="noopener"><span data-icon="github"></span>GitHub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer id="site-footer"></footer>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Management __TITLE__amp; MEAL · Falcon Eye</title>
+<meta name="description" content="Ali Saqer: MEAL and Information Management Officer and IT professional in Gaza, Palestine.">
+<meta name="theme-color" content="#0b0f14">
+<meta property="og:title" content="Falcon Eye · Ali Saqer">
+<meta property="og:description" content="MEAL & Information Management · IT & Development. From data to impact.">
+<meta property="og:image" content="https://alisaqer.github.io/assets/img/avatar.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script>
+  (function () {
+    try {
+      var l = localStorage.getItem("fe-lang"), th = localStorage.getItem("fe-theme");
+      if (th) document.documentElement.setAttribute("data-theme", th);
+      if (l === "ar") { document.documentElement.lang = "ar"; document.documentElement.dir = "rtl"; }
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body data-page="mgmt" data-title="nav.mgmt">
+<header id="site-header"></header>
+<main id="main">
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow" data-i18n="mgmt.eyebrow">track 01</span>
+      <h1 data-i18n="mgmt.title">Management &amp; MEAL</h1>
+      <p data-i18n="mgmt.lead"></p>
+    </div>
+  </section>
+  <section>
+    <div class="container">
+      <h2 data-i18n="mgmt.expTitle">Experience</h2>
+      <ol class="timeline" id="mgmt-timeline" style="margin-top:1.5rem"></ol>
+    </div>
+  </section>
+  <section>
+    <div class="container grid-2">
+      <div class="card reveal">
+        <h2 data-i18n="mgmt.skillsTitle">Core competencies</h2>
+        <ul class="chips" id="mgmt-skills"></ul>
+      </div>
+      <div class="card reveal">
+        <h2 data-i18n="mgmt.toolsTitle">Tools I use</h2>
+        <ul class="chips" id="mgmt-tools" dir="ltr"></ul>
+        <div class="btn-row" style="margin-top:2rem">
+          <a class="btn btn-primary" data-href="cvpdf" download><span data-icon="download"></span><span data-i18n="ui.downloadCv">Download CV</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer id="site-footer"></footer>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

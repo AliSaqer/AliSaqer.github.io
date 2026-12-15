@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact · Falcon Eye</title>
+<meta name="description" content="Ali Saqer: MEAL and Information Management Officer and IT professional in Gaza, Palestine.">
+<meta name="theme-color" content="#0b0f14">
+<meta property="og:title" content="Falcon Eye · Ali Saqer">
+<meta property="og:description" content="MEAL & Information Management · IT & Development. From data to impact.">
+<meta property="og:image" content="https://alisaqer.github.io/assets/img/avatar.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script>
+  (function () {
+    try {
+      var l = localStorage.getItem("fe-lang"), th = localStorage.getItem("fe-theme");
+      if (th) document.documentElement.setAttribute("data-theme", th);
+      if (l === "ar") { document.documentElement.lang = "ar"; document.documentElement.dir = "rtl"; }
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body data-page="contact" data-title="nav.contact">
+<header id="site-header"></header>
+<main id="main">
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow" data-i18n="contact.eyebrow">get in touch</span>
+      <h1 data-i18n="contact.title">Contact</h1>
+      <p data-i18n="contact.lead"></p>
+    </div>
+  </section>
+  <section style="padding-top:1rem">
+    <div class="container grid-2">
+      <div class="card contact-card reveal">
+        <span class="icon" data-icon="mail"></span>
+        <a data-href="email" style="color:inherit"><small data-i18n="contact.email">Email</small><strong class="ltr" data-fill="email"></strong></a>
+        <button class="icon-btn copy-btn" type="button" data-copy="alisaqer89@gmail.com"><span data-i18n="ui.copy">Copy</span></button>
+      </div>
+      <div class="card contact-card reveal">
+        <span class="icon" data-icon="phone"></span>
+        <a data-href="phone" style="color:inherit"><small data-i18n="contact.phone">Phone / WhatsApp</small><strong class="ltr" data-fill="phone"></strong></a>
+        <button class="icon-btn copy-btn" type="button" data-copy="+972599636176"><span data-i18n="ui.copy">Copy</span></button>
+      </div>
+      <a class="card contact-card reveal" data-href="github" target="_blank" rel="noopener">
+        <span class="icon" data-icon="github"></span>
+        <span><small data-i18n="contact.github">GitHub</small><strong class="ltr" data-fill="github"></strong></span>
+      </a>
+      <div class="card contact-card reveal">
+        <span class="icon" data-icon="pin"></span>
+        <span><small data-i18n="contact.location">Location</small><strong data-i18n="contact.locationValue">Gaza, Palestine</strong></span>
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="container">
+      <div class="card reveal" style="text-align:center;padding:2.5rem 1.5rem">
+        <h2 data-i18n="contact.ctaTitle"></h2>
+        <p class="muted" data-i18n="contact.ctaText" style="max-width:60ch;margin-inline:auto"></p>
+        <div class="btn-row" style="justify-content:center;margin-top:1.25rem">
+          <a class="btn btn-primary" data-href="email"><span data-icon="mail"></span><span data-i18n="contact.send">Send an email</span></a>
+          <a class="btn btn-ghost" data-href="whatsapp" target="_blank" rel="noopener"><span data-icon="phone"></span>WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer id="site-footer"></footer>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
