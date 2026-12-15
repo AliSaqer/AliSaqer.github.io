@@ -349,5 +349,5 @@ html[dir="rtl"] .meter span { background: linear-gradient(270deg, var(--accent),
 .status { display: inline-flex; align-items: center; gap: 0.4rem; align-self: flex-start; font-size: 0.75rem; font-weight: 600; padding: 0.2rem 0.6rem; border-radius: 999px; }
 .status .dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
 .status-progress { color: var(--warn); background: rgba(251, 191, 36, 0.12); }
-.status-progress .dot { animation: blink 1.4s steps(1) infinite; }
+.status-progress .dot { box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.25); }
 .status-done { color: #22c55e; background: rgba(34, 197, 94, 0.12); }
