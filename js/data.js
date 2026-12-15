@@ -122,7 +122,9 @@ window.I18N = {
     "pfilter.web": "Web front-end",
     "pfilter.net": "C# & .NET",
     "pfilter.mobile": "Mobile",
-    "pfilter.other": "Other"
+    "pfilter.other": "Other",
+    "status.progress": "Status: In progress",
+    "status.done": "Status: Completed"
   },
 
   ar: {
@@ -245,7 +247,9 @@ window.I18N = {
     "pfilter.web": "واجهات الويب",
     "pfilter.net": "C# و .NET",
     "pfilter.mobile": "تطبيقات الجوال",
-    "pfilter.other": "أخرى"
+    "pfilter.other": "أخرى",
+    "status.progress": "الحالة: قيد التطوير",
+    "status.done": "الحالة: مكتمل"
   }
 };
 
@@ -393,7 +397,7 @@ window.SITE = {
   projects: [
     { repo: "alisaqer.github.io", featured: true, lang: "HTML / CSS / JS", color: "#e34c26", cat: "web", year: 2026,
       desc: { en: "Falcon Eye, this website: a bilingual (English/Arabic) portfolio built with plain HTML, CSS and JavaScript, hosted on GitHub Pages.", ar: "عين الصقر، هذا الموقع: ملف أعمال ثنائي اللغة (إنجليزي/عربي) مبني بـ HTML و CSS و JavaScript ومستضاف على GitHub Pages." } },
-    { repo: "Edu", lang: "Laravel · Blade", color: "#f7523f", cat: "php", year: 2026,
+    { repo: "Edu", status: "progress", lang: "Laravel · Blade", color: "#f7523f", cat: "php", year: 2026,
       desc: { en: "An educational website built with Laravel and Blade templates.", ar: "موقع تعليمي مبني باستخدام Laravel وقوالب Blade." } },
     { repo: "laravel-auth", lang: "PHP · Laravel", color: "#4F5D95", cat: "php", year: 2025,
       desc: { en: "A basic authentication system (register, login, logout) in Laravel.", ar: "نظام مصادقة أساسي (تسجيل، دخول، خروج) باستخدام Laravel." } },

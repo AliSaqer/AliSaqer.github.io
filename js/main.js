@@ -213,6 +213,7 @@
       var url = "https://github.com/" + GITHUB_USER + "/" + p.repo;
       return '<article class="card project reveal' + (p.featured ? " featured" : "") + '">' +
         '<div class="project-top">' + ICON.repo + (p.featured ? '<span class="badge">' + esc(t("it.thisSite")) + "</span>" : "") + "</div>" +
+        (p.status ? '<span class="status status-' + p.status + '"><span class="dot"></span>' + esc(t("status." + p.status)) + "</span>" : "") +
         '<h3 class="mono" dir="ltr">' + esc(p.repo) + "</h3>" +
         "<p>" + esc(L(p.desc)) + "</p>" +
         '<div class="meta"><span class="lang-dot" style="--c:' + p.color + '" dir="ltr">' + esc(p.lang) + "</span><span>" + p.year + "</span></div>" +
