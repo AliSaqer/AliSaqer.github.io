@@ -395,8 +395,6 @@ window.SITE = {
       desc: { en: "Falcon Eye, this website: a bilingual (English/Arabic) portfolio built with plain HTML, CSS and JavaScript, hosted on GitHub Pages.", ar: "عين الصقر، هذا الموقع: ملف أعمال ثنائي اللغة (إنجليزي/عربي) مبني بـ HTML و CSS و JavaScript ومستضاف على GitHub Pages." } },
     { repo: "Edu", lang: "Laravel · Blade", color: "#f7523f", cat: "php", year: 2026,
       desc: { en: "An educational website built with Laravel and Blade templates.", ar: "موقع تعليمي مبني باستخدام Laravel وقوالب Blade." } },
-    { repo: "Beast_Mode", lang: "PHP", color: "#4F5D95", cat: "php", year: 2026,
-      desc: { en: "An educational website written in PHP.", ar: "موقع تعليمي مكتوب بلغة PHP." } },
     { repo: "laravel-auth", lang: "PHP · Laravel", color: "#4F5D95", cat: "php", year: 2025,
       desc: { en: "A basic authentication system (register, login, logout) in Laravel.", ar: "نظام مصادقة أساسي (تسجيل، دخول، خروج) باستخدام Laravel." } },
     { repo: "healthHub", lang: "PHP", color: "#4F5D95", cat: "php", year: 2025,
