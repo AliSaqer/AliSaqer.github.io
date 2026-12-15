@@ -77,8 +77,8 @@ p { margin: 0 0 1em; }
 .muted { color: var(--muted); }
 .mono { font-family: var(--font-mono); }
 .accent { color: var(--accent); }
-.skip-link { position: absolute; inset-inline-start: -999px; }
-.skip-link:focus { inset-inline-start: 1rem; top: 1rem; background: var(--card); padding: 0.5rem 1rem; z-index: 100; }
+.skip-link { position: absolute; top: 0.5rem; inset-inline-start: 1rem; transform: translateY(-200%); background: var(--card); padding: 0.5rem 1rem; border-radius: 8px; z-index: 100; }
+.skip-link:focus { transform: none; }
 
 /* ---------- Header ---------- */
 .site-header {
@@ -150,7 +150,7 @@ html[lang="ar"] .eyebrow::before { content: "# "; opacity: 0.6; }
 .page-hero p { max-width: 70ch; color: var(--muted); font-size: 1.05rem; }
 
 /* ---------- Home hero ---------- */
-.hero { padding: 4.5rem 0 3rem; }
+.hero { padding: 4.5rem 0 3rem; overflow-x: clip; }
 .hero-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 3rem; align-items: center; }
 .hero .typed { font-family: var(--font-mono); color: var(--muted); margin-bottom: 1rem; min-height: 1.6em; }
 .hero .typed .cursor { display: inline-block; width: 9px; background: var(--accent); animation: blink 1s steps(1) infinite; margin-inline-start: 2px; }
@@ -352,3 +352,6 @@ html[dir="rtl"] .meter span { background: linear-gradient(270deg, var(--accent),
 .status-progress { color: var(--warn); background: rgba(251, 191, 36, 0.12); }
 .status-progress .dot { box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.25); }
 .status-done { color: #22c55e; background: rgba(34, 197, 94, 0.12); }
+.owner-tools { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px dashed var(--border); }
+.btn-danger { background: transparent; color: #f87171; border-color: rgba(248, 113, 113, 0.5); }
+.btn-danger:hover { background: rgba(248, 113, 113, 0.1); border-color: #f87171; }

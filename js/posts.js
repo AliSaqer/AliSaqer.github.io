@@ -22,6 +22,9 @@
   function t(k) { return (I18N[lang()] && I18N[lang()][k]) || I18N.en[k] || k; }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
 
+  function isOwner() { try { return localStorage.getItem("fe-owner") === "1"; } catch (e) { return false; } }
+  function ghUrl(action, file) { return "https://github.com/" + OWNER + "/" + REPO + "/" + action + "/" + BRANCH + "/posts/" + encodeURIComponent(file); }
+
   /* ---------- Front matter ---------- */
   function parsePost(text) {
     var meta = {}, body = text.replace(/^﻿/, "");
@@ -99,7 +102,7 @@
   /* posts/index.json is rebuilt automatically by a GitHub Action when a post is added.
      If it is missing, fall back to asking GitHub for the files in the posts folder. */
   function listFiles() {
-    return fetch("posts/index.json", { cache: "no-cache" })
+    return fetch("posts/index.json?v=" + Date.now(), { cache: "no-store" })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .catch(function () {
         return fetch("https://api.github.com/repos/" + OWNER + "/" + REPO + "/contents/posts?ref=" + BRANCH)
@@ -111,7 +114,7 @@
       });
   }
   function loadPost(name) {
-    return fetch("posts/" + encodeURIComponent(name)).then(function (r) {
+    return fetch("posts/" + encodeURIComponent(name) + "?v=" + Date.now(), { cache: "no-store" }).then(function (r) {
       if (!r.ok) throw new Error(r.status);
       return r.text();
     }).then(function (txt) {
@@ -178,7 +181,14 @@
         '<a class="back-link" href="posts.html"><span class="flip">←</span> ' + esc(tp(pl, "posts.back")) + "</a>" +
         "<h1>" + esc(current.meta.title) + "</h1>" +
         '<div class="post-meta"><span>' + fmtDate(current.meta.date, pl) + "</span><span>·</span><span>" + readMins(current.body) + " " + esc(tp(pl, "posts.min")) + "</span></div>" +
-        '<div class="prose">' + markdown(current.body) + "</div>";
+        '<div class="prose">' + markdown(current.body) + "</div>" +
+        (isOwner() ?
+          '<div class="owner-tools" lang="' + lang() + '" dir="' + (lang() === "ar" ? "rtl" : "ltr") + '">' +
+            '<p class="hint">' + esc(t("posts.ownerNote")) + "</p>" +
+            '<div class="btn-row">' +
+              '<a class="btn btn-ghost" href="' + ghUrl("edit", slug + ".md") + '" target="_blank" rel="noopener">' + esc(t("posts.edit")) + "</a>" +
+              '<a class="btn btn-danger" href="' + ghUrl("delete", slug + ".md") + '" target="_blank" rel="noopener">' + esc(t("posts.delete")) + "</a>" +
+            "</div></div>" : "");
       document.title = current.meta.title + " · Falcon Eye";
     }
     loadPost(slug + ".md").then(function (p) { current = p; draw(); })
@@ -190,7 +200,9 @@
   function slugify(s) {
     var base = String(s).toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "")
       .replace(/[^a-z0-9\s-]/g, "").trim().replace(/\s+/g, "-").replace(/-+/g, "-").slice(0, 60);
-    return base || "post";
+    if (base) return base;
+    var d = new Date();
+    return "post-" + String(d.getHours()).padStart(2, "0") + String(d.getMinutes()).padStart(2, "0");
   }
   function initWrite() {
     var $ = function (id) { return document.getElementById(id); };
