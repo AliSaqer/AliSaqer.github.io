@@ -275,6 +275,15 @@
     document.addEventListener("fe:lang", update);
   }
 
+  /* The "Write a post" button is hidden from visitors. It appears only in a browser
+     where Ali has opened write.html once (bookmark: alisaqer.github.io/write.html).
+     Publishing itself needs Ali's GitHub login with write access to the repository. */
+  try {
+    if (page === "write") localStorage.setItem("fe-owner", "1");
+    var wl = document.getElementById("write-link");
+    if (wl && localStorage.getItem("fe-owner") === "1") wl.hidden = false;
+  } catch (e) {}
+
   if (page === "posts") initList();
   if (page === "post") initPost();
   if (page === "write") initWrite();
